@@ -1,0 +1,10 @@
+flask
+werkzeug
+pillow
+google-generativeai
+google-genai
+agno
+ddgs
+fpdf
+ollama
+opencv-python-headless

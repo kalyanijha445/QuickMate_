@@ -1,0 +1,32 @@
+---
+version: "2.0"
+
+services:
+  quickmate:
+    image: kalyanijha/quickmate:latest
+    expose:
+      - port: 5000
+        as: 80          # Publicly accessible port on Akash
+        to: 5000        # Container’s internal port
+    env:
+      - name: FLASK_ENV
+        value: production
+
+profiles:
+  compute:
+    quickmate:
+      resources:
+        cpu:
+          units: 0.5
+        memory:
+          size: 512Mi
+        storage:
+          size: 1Gi
+
+deployment:
+  quickmate:
+    quickmate:
+      replicas: 1
+
+metadata:
+  name: quickmate-deployment
