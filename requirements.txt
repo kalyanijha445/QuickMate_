@@ -8,3 +8,4 @@ ddgs
 fpdf
 ollama
 opencv-python-headless
+gunicorn
